@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>getUserMedia Demo</title>
+</head>
+<body>
+    <video id="video" autoplay muted></video>
+    <button id="start">Start Camera</button>
+
+    <script>
+        document.getElementById('start').addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' }  // Front camera preference
+                });
+                document.getElementById('video').srcObject = stream;
+            } catch (err) {
+                console.error('Error: ', err.name + ' - ' + err.message);
+            }
+        });
+    </script>
+</body>
+</html>
